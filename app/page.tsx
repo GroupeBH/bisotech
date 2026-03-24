@@ -1,65 +1,268 @@
-import Image from "next/image";
+import type { CSSProperties } from "react";
+import Link from "next/link";
+import SiteFrame from "./components/site-frame";
+import styles from "./page.module.css";
+
+type StartupStatus = "Live" | "Beta-test" | "Ideation";
+
+type StartupItem = {
+  name: string;
+  focus: string;
+  status: StartupStatus;
+  platform: string;
+  traction: string;
+  availability: string;
+  cta: string;
+};
+
+const startups: StartupItem[] = [
+  {
+    name: "Zwanga",
+    focus: "Super app services, paiement et commerce local",
+    status: "Live",
+    platform: "Android",
+    traction: "Production",
+    availability: "Deja disponible sur Play Store",
+    cta: "Voir projet",
+  },
+  {
+    name: "Kutana",
+    focus: "Plateforme communautaire et mise en relation locale",
+    status: "Beta-test",
+    platform: "Android",
+    traction: "Test ferme Google Play",
+    availability: "Actuellement en test ferme sur Google Play",
+    cta: "Voir projet",
+  },
+  {
+    name: "Nzumbu",
+    focus: "Gestion de collectes et suivi terrain pour organisations",
+    status: "Beta-test",
+    platform: "Web",
+    traction: "MVP operationnel",
+    availability: "Validation terrain en cours",
+    cta: "Voir projet",
+  },
+  {
+    name: "UTY",
+    focus: "Application mobilite urbaine et services a la demande",
+    status: "Beta-test",
+    platform: "Android",
+    traction: "Test ferme Google Play",
+    availability: "Actuellement en test ferme sur Google Play",
+    cta: "Voir projet",
+  },
+];
+
+const investorFeatures = [
+  "Espace membre securise avec acces controle",
+  "Espace documentaire investisseurs: Pitch Deck et previsions de tresorerie sur 36 mois",
+  "Souscription en ligne guidee",
+  "Generation automatique des contrats en PDF",
+  "Signature electronique integree",
+];
+
+const roadmap = [
+  {
+    slot: "Semaines 1-2",
+    title: "Direction produit et design MVP",
+    detail: "Architecture visuelle globale et integration de la home page.",
+  },
+  {
+    slot: "Semaines 3-4",
+    title: "Catalogue startups",
+    detail: "Fiches projet, statut, liens applicatifs et instrumentation analytics.",
+  },
+  {
+    slot: "Semaines 5-6",
+    title: "Portail investisseurs",
+    detail: "Espace documentaire, souscription, generation des actes et signatures.",
+  },
+  {
+    slot: "Semaines 7-8",
+    title: "Hardening et lancement",
+    detail: "Tests securite, audit de code assiste IA et mise en ligne officielle.",
+  },
+];
+
+const statusLabel: Record<StartupStatus, string> = {
+  Live: "En ligne",
+  "Beta-test": "Beta-test",
+  Ideation: "Ideation",
+};
+
+const statusClass: Record<StartupStatus, string> = {
+  Live: styles.live,
+  "Beta-test": styles.beta,
+  Ideation: styles.ideation,
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <SiteFrame locale="fr" currentPage="home">
+      <main>
+        <section className={styles.heroSection}>
+          <p className={styles.kicker}>Laboratoire digital - Kinshasa vers global</p>
+          <h1 className={styles.heroTitle}>
+            Construire des start-ups utiles.
+            <span>Rendre l investissement plus fluide.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className={styles.heroLead}>
+            Bisotech concoit, teste et lance des produits numeriques qui repondent a
+            des defis communautaires. La plateforme centralise le portfolio, le
+            suivi d impact et l acces investisseurs.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className={styles.heroActions}>
+            <Link href="/startup-hub" className={styles.primaryBtn}>
+              Explorer les 4 startups
+            </Link>
+            <Link href="/espace-investisseurs" className={styles.secondaryBtn}>
+              Ouvrir un acces investisseur
+            </Link>
+          </div>
+          <div className={styles.heroMeta}>
+            <span>4 applications strategiques</span>
+            <span>Portail investisseurs securise</span>
+            <span>Contrats automatises par IA</span>
+          </div>
+          <div
+            className={styles.impactBar}
+            role="img"
+            aria-label="Indice d impact global 87 sur 100"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <span className={styles.impactFill} />
+            <p>Indice d impact global: 87/100</p>
+          </div>
+          <div className={styles.heroOrbital} aria-hidden="true">
+            <div className={styles.ringOuter} />
+            <div className={styles.ringInner} />
+            <div className={styles.metricCard}>Impact en temps reel: 87%</div>
+            <div className={styles.metricChip}>
+              Projection de tresorerie: 36 mois
+            </div>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionLabel}>Startup Hub</p>
+            <h2>Le portefeuille des startups Bisotech, en cartes claires et lisibles.</h2>
+            <p>
+              Chaque startup affiche son etat, sa disponibilite et son avancement
+              produit pour un suivi instantane.
+            </p>
+          </div>
+
+          <ul className={styles.startupList}>
+            {startups.map((startup, index) => (
+              <li
+                key={startup.name}
+                className={styles.startupItem}
+                style={{ animationDelay: `${90 + index * 45}ms` } as CSSProperties}
+              >
+                <div className={styles.startupIdentity}>
+                  <h3>{startup.name}</h3>
+                  <p>{startup.focus}</p>
+                  <p className={styles.startupAvailability}>{startup.availability}</p>
+                </div>
+                <div className={styles.startupMeta}>
+                  <span className={`${styles.status} ${statusClass[startup.status]}`}>
+                    {statusLabel[startup.status]}
+                  </span>
+                  <span>{startup.platform}</span>
+                  <span>{startup.traction}</span>
+                </div>
+                <Link href="/startup-hub" className={styles.inlineLink}>
+                  {startup.cta}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.sectionInvest}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionLabel}>Espace investisseurs</p>
+            <h2>Un tunnel investissement clair, legalement robuste et rapide.</h2>
+            <p>
+              L investisseur accede aux informations critiques, souscrit en ligne,
+              puis recupere ses documents signes sans friction.
+            </p>
+          </div>
+
+          <div className={styles.investLayout}>
+            <ul className={styles.featureList}>
+              {investorFeatures.map((feature, index) => (
+                <li key={feature} style={{ animationDelay: `${120 + index * 70}ms` }}>
+                  {feature}
+                </li>
+              ))}
+            </ul>
+
+            <ol className={styles.flowList}>
+              <li>
+                <span>01</span>
+                <div>
+                  <h3>Onboarding securise</h3>
+                  <p>Creation du compte, verification et droits d acces.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h3>Analyse de l espace documentaire</h3>
+                  <p>Pitch Deck, hypotheses et projections de tresorerie.</p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h3>Souscription et contrat</h3>
+                  <p>Generation PDF + signature electronique integree.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </section>
+
+        <section className={styles.section}>
+          <div className={styles.sectionHeader}>
+            <p className={styles.sectionLabel}>Execution 8 semaines</p>
+            <h2>Une trajectoire de livraison orientee impact et time-to-market.</h2>
+          </div>
+
+          <div className={styles.roadmapGrid}>
+            {roadmap.map((phase, index) => (
+              <article
+                key={phase.slot}
+                className={styles.roadmapItem}
+                style={{ animationDelay: `${140 + index * 60}ms` }}
+              >
+                <p>{phase.slot}</p>
+                <h3>{phase.title}</h3>
+                <p>{phase.detail}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className={styles.finalCta}>
+          <p>Pret a rejoindre l ecosysteme Bisotech ?</p>
+          <h2>
+            Accedez au dossier investisseur et suivez la progression des produits
+            en temps reel.
+          </h2>
+          <div className={styles.heroActions}>
+            <Link href="/espace-investisseurs" className={styles.primaryBtn}>
+              Demander l acces aux documents investisseurs
+            </Link>
+            <Link href="/contact" className={styles.secondaryBtn}>
+              Nous contacter
+            </Link>
+          </div>
+        </section>
       </main>
-    </div>
+    </SiteFrame>
   );
 }
+

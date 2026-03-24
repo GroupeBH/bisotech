@@ -1,26 +1,101 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+:root,
+html[data-theme="dark"] {
+  --background: #030f21;
+  --foreground: #e8f2ff;
+  --site-bg-main: #041427;
+  --site-bg-soft: #0a2142;
+  --site-blue: #0d4da8;
+  --site-blue-soft: #3573ca;
+  --site-emerald: #19b585;
+  --site-emerald-soft: #4ed7ac;
+  --site-text-main: #e8f2ff;
+  --site-text-soft: #9ab7d8;
+  --site-glass: rgba(7, 20, 44, 0.62);
+  --site-line: rgba(125, 177, 235, 0.24);
+  --site-chrome-bg: rgba(4, 18, 39, 0.78);
+  --site-card-bg: rgba(7, 25, 50, 0.7);
+  --site-panel-a: rgba(12, 36, 70, 0.74);
+  --site-panel-b: rgba(4, 22, 45, 0.72);
+  --site-secondary-bg: rgba(9, 32, 62, 0.58);
+  --site-secondary-text: #dcecff;
+  --site-secondary-border: rgba(138, 186, 235, 0.5);
+  --site-chip-bg: rgba(7, 31, 63, 0.76);
+  --site-footer-text: #7fa9d3;
+  --site-title-muted: #9accf0;
+}
+
+html[data-theme="light"] {
+  --background: #e6eef8;
+  --foreground: #11243b;
+  --site-bg-main: #e4edf8;
+  --site-bg-soft: #d3e3f5;
+  --site-blue: #245db3;
+  --site-blue-soft: #3f7ad4;
+  --site-emerald: #178f69;
+  --site-emerald-soft: #59c7a6;
+  --site-text-main: #112a43;
+  --site-text-soft: #3c5876;
+  --site-glass: rgba(255, 255, 255, 0.8);
+  --site-line: rgba(92, 132, 178, 0.28);
+  --site-chrome-bg: rgba(250, 253, 255, 0.92);
+  --site-card-bg: rgba(255, 255, 255, 0.88);
+  --site-panel-a: rgba(255, 255, 255, 0.96);
+  --site-panel-b: rgba(228, 239, 252, 0.94);
+  --site-secondary-bg: rgba(237, 245, 255, 0.96);
+  --site-secondary-text: #1a476f;
+  --site-secondary-border: rgba(86, 133, 188, 0.42);
+  --site-chip-bg: rgba(255, 255, 255, 0.95);
+  --site-footer-text: #39597b;
+  --site-title-muted: #2a567f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-body);
+  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body, "Manrope"), "Segoe UI", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  transition: background 0.35s ease, color 0.35s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family:
+    var(--font-display, "Space Grotesk"),
+    var(--font-body, "Manrope"),
+    "Segoe UI",
+    sans-serif;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(77, 214, 172, 0.38);
+  color: #011420;
 }
