@@ -1,40 +1,35 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import styles from "../page.module.css";
+import { useState } from "react";
+import { getChromeLabels, type Locale } from "./i18n";
+import styles from "./chrome.module.css";
 
-type Theme = "dark" | "light";
+export type Theme = "dark" | "light";
 
 function applyTheme(nextTheme: Theme) {
   const maxAge = 60 * 60 * 24 * 365;
-  document.documentElement.setAttribute("data-theme", nextTheme);
   document.cookie = `bisotec_theme=${nextTheme}; Max-Age=${maxAge}; Path=/; SameSite=Lax`;
-  localStorage.setItem("bisotec_theme", nextTheme);
-}
 
-function readTheme(): Theme {
-  if (typeof document === "undefined") {
-    return "dark";
+  const update = () => {
+    document.documentElement.dataset.theme = nextTheme;
+  };
+
+  if (typeof document.startViewTransition === "function") {
+    document.startViewTransition(update);
+  } else {
+    update();
   }
-
-  const attr = document.documentElement.getAttribute("data-theme");
-  return attr === "light" ? "light" : "dark";
 }
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("dark");
+type ThemeToggleProps = {
+  initialTheme: Theme;
+  locale: Locale;
+};
 
-  useEffect(() => {
-    const stored = localStorage.getItem("bisotec_theme");
-    const nextTheme: Theme = stored === "light" || stored === "dark" ? stored : readTheme();
-
-    const timer = window.setTimeout(() => {
-      setTheme(nextTheme);
-      applyTheme(nextTheme);
-    }, 0);
-
-    return () => window.clearTimeout(timer);
-  }, []);
+export default function ThemeToggle({ initialTheme, locale }: ThemeToggleProps) {
+  const [theme, setTheme] = useState<Theme>(initialTheme);
+  const labels = getChromeLabels(locale);
+  const label = theme === "dark" ? labels.toLight : labels.toDark;
 
   const toggleTheme = () => {
     const nextTheme: Theme = theme === "dark" ? "light" : "dark";
@@ -47,12 +42,27 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggleTheme}
       className={styles.themeToggle}
-      aria-label={theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre"}
+      aria-label={label}
+      title={label}
     >
-      <span className={styles.themeToggleTrack}>
-        <span className={styles.themeToggleThumb} data-theme={theme} />
-      </span>
-      <span>{theme === "dark" ? "Dark" : "Light"}</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+        {theme === "dark" ? (
+          <path
+            d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.2 8.2 0 1 0 10.2 10.2Z"
+            fill="currentColor"
+          />
+        ) : (
+          <g
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+          >
+            <circle cx="12" cy="12" r="4.2" fill="currentColor" />
+            <path d="M12 2.8v2M12 19.2v2M2.8 12h2M19.2 12h2M5.5 5.5l1.4 1.4M17.1 17.1l1.4 1.4M5.5 18.5l1.4-1.4M17.1 6.9l1.4-1.4" />
+          </g>
+        )}
+      </svg>
     </button>
   );
 }

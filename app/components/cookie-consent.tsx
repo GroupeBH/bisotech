@@ -1,13 +1,36 @@
-﻿"use client";
+"use client";
 
-import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { getLocaleFromPath, getPagePath } from "./i18n";
 import styles from "./cookie-consent.module.css";
+
+export const OPEN_CONSENT_EVENT = "bisotech:open-consent";
 
 type Consent = "all" | "essential";
 
 type CookieConsentProps = {
   initialConsent: Consent | null;
+};
+
+const texts = {
+  fr: {
+    title: "Vos préférences cookies",
+    description:
+      "Des cookies essentiels sécurisent les sessions et mémorisent vos préférences. Avec votre accord, des cookies analytiques mesurent l’audience pour améliorer la navigation.",
+    more: "En savoir plus",
+    all: "Accepter tout",
+    essential: "Essentiels uniquement",
+  },
+  en: {
+    title: "Your cookie preferences",
+    description:
+      "Essential cookies secure sessions and remember your preferences. With your permission, analytics cookies measure audience to improve navigation.",
+    more: "Learn more",
+    all: "Accept all",
+    essential: "Essential only",
+  },
 };
 
 function persistConsent(value: Consent) {
@@ -17,74 +40,49 @@ function persistConsent(value: Consent) {
 }
 
 export default function CookieConsent({ initialConsent }: CookieConsentProps) {
-  const [consent, setConsent] = useState<Consent | null>(initialConsent);
   const [isOpen, setIsOpen] = useState(false);
-  const pathname = usePathname();
-  const isEnglish = pathname?.startsWith("/en");
+  const locale = getLocaleFromPath(usePathname());
+  const text = texts[locale];
 
   useEffect(() => {
-    if (consent !== null) {
-      return;
-    }
+    const open = () => setIsOpen(true);
+    window.addEventListener(OPEN_CONSENT_EVENT, open);
 
-    const timer = window.setTimeout(() => {
-      setIsOpen(true);
-    }, 20000);
+    // Let the first screen settle before asking.
+    const timer =
+      initialConsent === null ? window.setTimeout(open, 4000) : undefined;
 
-    return () => window.clearTimeout(timer);
-  }, [consent]);
+    return () => {
+      window.removeEventListener(OPEN_CONSENT_EVENT, open);
+      window.clearTimeout(timer);
+    };
+  }, [initialConsent]);
 
   const handleConsent = (value: Consent) => {
     persistConsent(value);
-    setConsent(value);
     setIsOpen(false);
   };
 
-  if (consent !== null || !isOpen) {
-    return null;
-  }
-
-  const reasons = isEnglish
-    ? [
-        "Keep sessions secure and protect access to member areas.",
-        "Remember your preferences such as language and theme.",
-        "Measure audience and performance to improve navigation.",
-      ]
-    : [
-        "Securiser les sessions et proteger l acces aux espaces membres.",
-        "Memoriser vos preferences, comme la langue et le theme.",
-        "Mesurer l audience et la performance pour ameliorer la navigation.",
-      ];
-
   return (
-    <div className={styles.overlay}>
-      <aside className={styles.modal} role="dialog" aria-modal="true" aria-live="polite">
-        <p className={styles.badge}>{isEnglish ? "Privacy control" : "Controle vie privee"}</p>
-        <h2 className={styles.title}>
-          {isEnglish ? "Your cookie preferences" : "Vos preferences cookies"}
-        </h2>
-        <p className={styles.description}>
-          {isEnglish
-            ? "To improve your experience, we use essential cookies and, with your permission, analytics cookies."
-            : "Pour ameliorer votre experience, nous utilisons des cookies essentiels et, avec votre accord, des cookies analytiques."}
-        </p>
-        <p className={styles.reasonTitle}>
-          {isEnglish ? "Why we collect cookies:" : "Pourquoi nous collectons des cookies :"}
-        </p>
-        <ul className={styles.reasonList}>
-          {reasons.map((reason) => (
-            <li key={reason}>{reason}</li>
-          ))}
-        </ul>
-        <div className={styles.actions}>
-          <button type="button" onClick={() => handleConsent("all")}>
-            {isEnglish ? "Accept all" : "Accepter tout"}
-          </button>
-          <button type="button" onClick={() => handleConsent("essential")}>
-            {isEnglish ? "Essential only" : "Essentiels uniquement"}
-          </button>
-        </div>
-      </aside>
-    </div>
+    <aside
+      className={styles.card}
+      data-open={isOpen}
+      lang={locale}
+      aria-labelledby="cookie-title"
+    >
+      <h2 id="cookie-title">{text.title}</h2>
+      <p>
+        {text.description}{" "}
+        <Link href={getPagePath(locale, "cookies")}>{text.more}</Link>
+      </p>
+      <div className={styles.actions}>
+        <button type="button" onClick={() => handleConsent("essential")}>
+          {text.essential}
+        </button>
+        <button type="button" onClick={() => handleConsent("all")}>
+          {text.all}
+        </button>
+      </div>
+    </aside>
   );
 }

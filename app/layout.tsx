@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Manrope, Space_Grotesk } from "next/font/google";
 import { cookies } from "next/headers";
 import CookieConsent from "./components/cookie-consent";
+import SiteShell from "./components/site-shell";
+import { getContent } from "./content";
 import "./globals.css";
 
 const displayFont = Space_Grotesk({
@@ -14,11 +16,7 @@ const bodyFont = Manrope({
   variable: "--font-body",
 });
 
-export const metadata: Metadata = {
-  title: "Bisotech | Plateforme Digitale",
-  description:
-    "Hub digital Bisotech: portfolio des start-ups, module investisseurs et automatisation legale assistee par IA.",
-};
+export const metadata: Metadata = getContent("fr").home.meta;
 
 export default async function RootLayout({
   children,
@@ -37,10 +35,11 @@ export default async function RootLayout({
     <html
       lang="fr"
       data-theme={theme}
-      className={`${displayFont.variable} ${bodyFont.variable} h-full antialiased`}
+      data-scroll-behavior="smooth"
+      className={`${displayFont.variable} ${bodyFont.variable} antialiased`}
     >
-      <body className="min-h-full flex flex-col">
-        {children}
+      <body>
+        <SiteShell initialTheme={theme}>{children}</SiteShell>
         <CookieConsent initialConsent={consent} />
       </body>
     </html>

@@ -1,61 +1,72 @@
 @import "tailwindcss";
 
+/* ---------- Brand tokens ----------
+   Navy, blue and emerald come from the original charter and from the logo
+   (two interlocking rings, public/bisotech.jpeg). */
 :root,
 html[data-theme="dark"] {
-  --background: #030f21;
+  color-scheme: dark;
+  --background: #041427;
   --foreground: #e8f2ff;
-  --site-bg-main: #041427;
-  --site-bg-soft: #0a2142;
-  --site-blue: #0d4da8;
-  --site-blue-soft: #3573ca;
-  --site-emerald: #19b585;
-  --site-emerald-soft: #4ed7ac;
-  --site-text-main: #e8f2ff;
-  --site-text-soft: #9ab7d8;
-  --site-glass: rgba(7, 20, 44, 0.62);
-  --site-line: rgba(125, 177, 235, 0.24);
-  --site-chrome-bg: rgba(4, 18, 39, 0.78);
-  --site-card-bg: rgba(7, 25, 50, 0.7);
-  --site-panel-a: rgba(12, 36, 70, 0.74);
-  --site-panel-b: rgba(4, 22, 45, 0.72);
-  --site-secondary-bg: rgba(9, 32, 62, 0.58);
-  --site-secondary-text: #dcecff;
-  --site-secondary-border: rgba(138, 186, 235, 0.5);
-  --site-chip-bg: rgba(7, 31, 63, 0.76);
-  --site-footer-text: #7fa9d3;
-  --site-title-muted: #9accf0;
+  --band: #06192f;
+  --surface: #09213e;
+  --text-soft: #a3bedb;
+  --accent: #7fdcbd;
+  --line: rgba(125, 177, 235, 0.17);
+  --line-strong: rgba(125, 177, 235, 0.36);
+  --chrome: rgba(5, 22, 43, 0.84);
+  --button: #19b585;
+  --button-hover: #35c69a;
+  --button-ink: #03223a;
+  --ring-blue-a: #4a87dc;
+  --ring-blue-b: #0d4da8;
+  --ring-blue-track: rgba(53, 115, 202, 0.2);
+  --ring-green-a: #4ed7ac;
+  --ring-green-b: #0c8365;
+  --stage-beta: #6fa4ec;
+  --aura-green: rgba(25, 181, 133, 0.13);
+  --aura-blue: rgba(31, 96, 191, 0.24);
+  --shadow-soft: 0 24px 60px rgba(1, 8, 18, 0.35);
 }
 
 html[data-theme="light"] {
-  --background: #e6eef8;
-  --foreground: #11243b;
-  --site-bg-main: #e4edf8;
-  --site-bg-soft: #d3e3f5;
-  --site-blue: #245db3;
-  --site-blue-soft: #3f7ad4;
-  --site-emerald: #178f69;
-  --site-emerald-soft: #59c7a6;
-  --site-text-main: #112a43;
-  --site-text-soft: #3c5876;
-  --site-glass: rgba(255, 255, 255, 0.8);
-  --site-line: rgba(92, 132, 178, 0.28);
-  --site-chrome-bg: rgba(250, 253, 255, 0.92);
-  --site-card-bg: rgba(255, 255, 255, 0.88);
-  --site-panel-a: rgba(255, 255, 255, 0.96);
-  --site-panel-b: rgba(228, 239, 252, 0.94);
-  --site-secondary-bg: rgba(237, 245, 255, 0.96);
-  --site-secondary-text: #1a476f;
-  --site-secondary-border: rgba(86, 133, 188, 0.42);
-  --site-chip-bg: rgba(255, 255, 255, 0.95);
-  --site-footer-text: #39597b;
-  --site-title-muted: #2a567f;
+  color-scheme: light;
+  --background: #f0f5fb;
+  --foreground: #112a43;
+  --band: #e5eef8;
+  --surface: #ffffff;
+  --text-soft: #3c5876;
+  --accent: #0d7052;
+  --line: rgba(60, 102, 152, 0.18);
+  --line-strong: rgba(60, 102, 152, 0.4);
+  --chrome: rgba(252, 254, 255, 0.9);
+  --button: #0c7a5a;
+  --button-hover: #0a6a4e;
+  --button-ink: #ffffff;
+  --ring-blue-a: #2f6bc4;
+  --ring-blue-b: #0e4473;
+  --ring-blue-track: rgba(36, 93, 179, 0.14);
+  --ring-green-a: #1fa874;
+  --ring-green-b: #0a634f;
+  --stage-beta: #245db3;
+  --aura-green: rgba(31, 168, 116, 0.12);
+  --aura-blue: rgba(36, 93, 179, 0.12);
+  --shadow-soft: 0 24px 60px rgba(40, 75, 114, 0.12);
+}
+
+:root {
+  --ease-calm: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-touch: 400ms;
+  --t-soft: 1000ms;
+  --container: 1160px;
+  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --section-space: clamp(5rem, 10vw, 8.5rem);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --font-sans: var(--font-body);
-  --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
 }
 
 * {
@@ -64,6 +75,7 @@ html[data-theme="light"] {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
 }
 
 body {
@@ -71,31 +83,101 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body, "Manrope"), "Segoe UI", sans-serif;
-  font-optical-sizing: auto;
-  font-weight: 500;
-  transition: background 0.35s ease, color 0.35s ease;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  font-weight: 450;
 }
 
 h1,
 h2,
-h3,
-h4,
-h5,
-h6 {
+h3 {
+  margin: 0;
   font-family:
-    var(--font-display, "Space Grotesk"),
-    var(--font-body, "Manrope"),
-    "Segoe UI",
-    sans-serif;
-  font-weight: 700;
-  letter-spacing: -0.01em;
+    var(--font-display, "Space Grotesk"), var(--font-body, "Manrope"),
+    "Segoe UI", sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
 }
 
 a {
   color: inherit;
 }
 
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+
 ::selection {
-  background: rgba(77, 214, 172, 0.38);
-  color: #011420;
+  background: rgba(25, 181, 133, 0.35);
+}
+
+/* ---------- Calm motion ----------
+   [data-reveal] fades a block in, [data-draw] lets a component draw its lines.
+   Content is fully visible by default: MotionObserver only sets
+   data-inview="false" on what is still below the fold, so nothing stays
+   hidden if JavaScript does not run. Stagger with --i.
+   Keyframes used by a CSS Module must live in that module: their names are
+   scoped, so a global one would silently never run. */
+main {
+  animation: page-in 700ms var(--ease-calm) both;
+}
+
+[data-reveal][data-inview="false"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+[data-reveal][data-inview="true"] {
+  transition:
+    opacity var(--t-soft) var(--ease-calm) calc(var(--i, 0) * 110ms),
+    transform var(--t-soft) var(--ease-calm) calc(var(--i, 0) * 110ms);
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Soft cross-fade when switching theme */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 650ms;
+  animation-timing-function: var(--ease-calm);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after,
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media print {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
 }

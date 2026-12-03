@@ -1,0 +1,89 @@
+.ring,
+.track {
+  --stage-color: var(--button);
+}
+
+.ring[data-stage="beta"],
+.track[data-stage="beta"] {
+  --stage-color: var(--stage-beta);
+}
+
+.ring {
+  flex-shrink: 0;
+  transition: transform 1200ms var(--ease-calm);
+}
+
+.ring circle {
+  stroke: var(--line);
+}
+
+.ring circle[data-reached="true"] {
+  stroke: var(--stage-color);
+}
+
+.track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.track li {
+  position: relative;
+  padding-top: 0.9rem;
+  color: var(--text-soft);
+  font-size: 0.875rem;
+}
+
+.track li[aria-current] {
+  color: var(--foreground);
+  font-weight: 650;
+}
+
+.track li::before,
+.track li[data-reached="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 6px;
+  border-radius: 6px;
+  background: var(--line);
+}
+
+.track li[data-reached="true"]::after {
+  background: var(--stage-color);
+  transform-origin: left;
+  animation: fill 1100ms 900ms var(--ease-calm) backwards;
+}
+
+.track li:nth-child(2)::after {
+  animation-delay: 1500ms;
+}
+
+.track li:nth-child(3)::after {
+  animation-delay: 2100ms;
+}
+
+@keyframes fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+.track[data-inview="false"] li::after {
+  transform: scaleX(0);
+}
+
+.track[data-inview="true"] li::after {
+  transition: transform 1100ms var(--ease-calm) 300ms;
+}
+
+.track[data-inview="true"] li:nth-child(2)::after {
+  transition-delay: 900ms;
+}
+
+.track[data-inview="true"] li:nth-child(3)::after {
+  transition-delay: 1500ms;
+}

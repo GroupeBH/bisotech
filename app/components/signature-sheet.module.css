@@ -1,0 +1,95 @@
+.stack {
+  position: relative;
+  width: min(90%, 23rem);
+  margin-inline: auto;
+  color: #112a43;
+  animation: float 13s 2s ease-in-out infinite alternate;
+}
+
+.stack::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 14px;
+  background: var(--ring-blue-a);
+  opacity: 0.35;
+  transform: rotate(4deg) translate(0.9rem, 0.4rem);
+  animation: fan 1600ms 300ms var(--ease-calm) both;
+}
+
+.sheet {
+  position: relative;
+  padding: 1.8rem;
+  border-radius: 14px;
+  background: #f6f9fd;
+  box-shadow: var(--shadow-soft);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.lines {
+  margin-top: 1.7rem;
+  display: grid;
+  gap: 0.85rem;
+}
+
+.lines i {
+  height: 6px;
+  border-radius: 6px;
+  background: #d9e4f0;
+}
+
+.lines i:nth-child(4) {
+  margin-bottom: 0.9rem;
+}
+
+.sign {
+  margin-top: 2.2rem;
+  color: #3c5876;
+  font-size: 0.85rem;
+  font-weight: 550;
+}
+
+.sign svg {
+  display: block;
+  width: 78%;
+  border-bottom: 1px solid #a9bfd6;
+  margin-bottom: 0.6rem;
+}
+
+.sign path {
+  stroke: #0d4da8;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100 110;
+  animation: sign 3400ms 1300ms ease-in-out both;
+}
+
+@keyframes sign {
+  from {
+    stroke-dashoffset: 101;
+  }
+}
+
+@keyframes fan {
+  from {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translate3d(0, -9px, 0);
+  }
+}

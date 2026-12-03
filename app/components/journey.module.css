@@ -1,0 +1,77 @@
+.journey {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.journey li {
+  --delay: calc(var(--i) * 450ms);
+  position: relative;
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: 1.4rem;
+  padding-bottom: 3rem;
+}
+
+.journey li:last-child {
+  padding-bottom: 0;
+}
+
+.journey li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc(1.75rem - 1px);
+  top: 4.1rem;
+  bottom: 0.6rem;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--ring-blue-a), var(--ring-green-a));
+  transform-origin: top;
+}
+
+.number {
+  width: 3.5rem;
+  height: 3.5rem;
+  display: grid;
+  place-items: center;
+  border: 5px solid var(--ring-blue-a);
+  border-radius: 999px;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.journey li:nth-child(2) .number {
+  border-color: color-mix(in oklab, var(--ring-blue-a), var(--ring-green-a));
+}
+
+.journey li:nth-child(3) .number {
+  border-color: var(--ring-green-a);
+}
+
+.journey h3 {
+  padding-top: 0.75rem;
+  font-size: 1.35rem;
+}
+
+.journey p {
+  margin-top: 0.6rem;
+  max-width: 26rem;
+  color: var(--text-soft);
+}
+
+.journey[data-inview="false"] li::before {
+  transform: scaleY(0);
+}
+
+.journey[data-inview="false"] li > * {
+  opacity: 0;
+}
+
+.journey[data-inview="true"] li::before {
+  transition: transform 1100ms var(--ease-calm) calc(var(--delay) + 350ms);
+}
+
+.journey[data-inview="true"] li > * {
+  transition: opacity 1000ms var(--ease-calm) var(--delay);
+}

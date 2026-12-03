@@ -2,36 +2,31 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import styles from "../page.module.css";
+import BrandMark from "./brand-mark";
 import {
-  getHeaderLabels,
+  getChromeLabels,
   getPagePath,
   type Locale,
   type PageKey,
 } from "./i18n";
-import ThemeToggle from "./theme-toggle";
+import ThemeToggle, { type Theme } from "./theme-toggle";
+import styles from "./chrome.module.css";
 
 type SiteHeaderProps = {
   locale: Locale;
-  currentPage: PageKey;
+  currentPage: PageKey | null;
+  initialTheme: Theme;
 };
 
-export default function SiteHeader({ locale, currentPage }: SiteHeaderProps) {
-  const labels = getHeaderLabels(locale);
+export default function SiteHeader({
+  locale,
+  currentPage,
+  initialTheme,
+}: SiteHeaderProps) {
+  const labels = getChromeLabels(locale);
   const [menuOpen, setMenuOpen] = useState(false);
 
   const closeMenu = () => setMenuOpen(false);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth > 820) {
-        setMenuOpen(false);
-      }
-    };
-
-    window.addEventListener("resize", handleResize);
-    return () => window.removeEventListener("resize", handleResize);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) {
@@ -48,87 +43,76 @@ export default function SiteHeader({ locale, currentPage }: SiteHeaderProps) {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [menuOpen]);
 
-  const menuToggleLabel =
-    locale === "fr"
-      ? menuOpen
-        ? "Fermer le menu"
-        : "Ouvrir le menu"
-      : menuOpen
-        ? "Close menu"
-        : "Open menu";
-
   return (
-    <header className={`${styles.topBar} ${menuOpen ? styles.topBarOpen : ""}`}>
-      <div className={styles.topBarRow}>
-        <Link
-          href={getPagePath(locale, "home")}
-          className={styles.brand}
-          onClick={closeMenu}
-        >
-          <span className={styles.brandMark} aria-hidden="true">
-            <span />
-            <span />
-          </span>
-          <span className={styles.brandText}>Bisotech</span>
-        </Link>
-
-        <button
-          type="button"
-          className={`${styles.menuButton} ${menuOpen ? styles.menuButtonOpen : ""}`}
-          onClick={() => setMenuOpen((prev) => !prev)}
-          aria-expanded={menuOpen}
-          aria-controls="site-header-menu"
-          aria-label={menuToggleLabel}
-        >
-          <span className={styles.menuButtonLine} />
-          <span className={styles.menuButtonLine} />
-          <span className={styles.menuButtonLine} />
-        </button>
-      </div>
-
-      <div
-        id="site-header-menu"
-        className={`${styles.menuContent} ${menuOpen ? styles.menuContentOpen : ""}`}
+    <header className={styles.header} data-open={menuOpen}>
+      <Link
+        href={getPagePath(locale, "home")}
+        className={styles.brand}
+        aria-label={labels.home}
+        onClick={closeMenu}
       >
-        <nav className={styles.nav}>
-          {labels.nav.map((item) => (
-            <Link
-              key={item.page}
-              href={getPagePath(locale, item.page)}
-              onClick={closeMenu}
-            >
-              {item.label}
-            </Link>
-          ))}
-        </nav>
+        <BrandMark size={38} />
+        <span>Bisotech</span>
+      </Link>
 
-        <div className={styles.headerTools}>
-          <div className={styles.langSwitch} aria-label="Language switcher">
+      <button
+        type="button"
+        className={styles.menuButton}
+        onClick={() => setMenuOpen((open) => !open)}
+        aria-expanded={menuOpen}
+        aria-controls="site-menu"
+        aria-label={menuOpen ? labels.closeMenu : labels.openMenu}
+      >
+        <span />
+        <span />
+      </button>
+
+      <div id="site-menu" className={styles.menu}>
+        <div className={styles.menuInner}>
+          <nav className={styles.nav} aria-label={labels.mainNav}>
+            {labels.nav.map((item) => (
+              <Link
+                key={item.page}
+                href={getPagePath(locale, item.page)}
+                aria-current={item.page === currentPage ? "page" : undefined}
+                onClick={closeMenu}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className={styles.tools}>
+            <div
+              className={styles.langSwitch}
+              role="group"
+              aria-label={labels.languages}
+            >
+              {(["fr", "en"] as const).map((code) => (
+                <Link
+                  key={code}
+                  href={getPagePath(code, currentPage ?? "home")}
+                  hrefLang={code}
+                  lang={code}
+                  aria-label={code === "fr" ? "Français" : "English"}
+                  aria-current={code === locale ? "true" : undefined}
+                  onClick={closeMenu}
+                >
+                  {code.toUpperCase()}
+                </Link>
+              ))}
+            </div>
+
+            <ThemeToggle initialTheme={initialTheme} locale={locale} />
+
             <Link
-              href={getPagePath("fr", currentPage)}
-              className={locale === "fr" ? styles.langActive : styles.langLink}
+              href={getPagePath(locale, "investors")}
+              className={styles.headerCta}
               onClick={closeMenu}
             >
-              FR
-            </Link>
-            <Link
-              href={getPagePath("en", currentPage)}
-              className={locale === "en" ? styles.langActive : styles.langLink}
-              onClick={closeMenu}
-            >
-              EN
+              {labels.cta}
             </Link>
           </div>
-
-          <ThemeToggle />
-
-          <Link
-            href={getPagePath(locale, "investors")}
-            className={styles.navCta}
-            onClick={closeMenu}
-          >
-            {labels.cta}
-          </Link>
         </div>
       </div>
     </header>
