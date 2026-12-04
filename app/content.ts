@@ -101,10 +101,10 @@ const fr: SiteContent = {
     {
       slug: "zwanga",
       name: "Zwanga",
-      focus: "Super app services, paiement et commerce local",
+      focus: "Super app de mobilité",
       stage: "live",
-      platform: "Android",
-      availability: "En production, disponible sur le Play Store",
+      platform: "Android & ios",
+      availability: "En production, disponible sur le Play Store & Apple store",
     },
     {
       slug: "kutana",
@@ -363,10 +363,10 @@ const en: SiteContent = {
     {
       slug: "zwanga",
       name: "Zwanga",
-      focus: "Super app for services, payments, and local commerce",
+      focus: "Super app for mobility",
       stage: "live",
-      platform: "Android",
-      availability: "In production, available on the Play Store",
+      platform: "Android & ios",
+      availability: "In production, available on the Play Store and App Store",
     },
     {
       slug: "kutana",
